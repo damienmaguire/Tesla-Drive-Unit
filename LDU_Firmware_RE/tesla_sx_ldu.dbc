@@ -1,0 +1,173 @@
+VERSION ""
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: DI BMS ESP GTW DIS
+
+BO_ 262 DI_torque1: 8 DI
+ SG_ DI_torqueDriver : 0|13@1- (0.5,0) [-2048|2047.5] "Nm" ESP,GTW,BMS
+ SG_ DI_torqueMotor : 16|13@1- (0.5,0) [-2048|2047.5] "Nm" ESP,GTW,BMS
+ SG_ DI_motorRPM : 32|16@1- (1,0) [-32768|32767] "rpm" ESP,GTW
+ SG_ DI_pedalPos : 48|8@1+ (0.4,0) [0|102] "%" ESP,GTW
+ SG_ DI_torque1Counter : 56|4@1+ (1,0) [0|15] "" ESP,GTW
+ SG_ DI_torque1Checksum : 60|4@1+ (1,0) [0|15] "" ESP,GTW
+
+BO_ 278 DI_torque2: 6 DI
+ SG_ DI_torqueEstimate : 0|12@1- (0.5,0) [-1024|1023.5] "Nm" ESP,GTW
+ SG_ DI_gearState : 12|3@1+ (1,0) [0|7] "" ESP,GTW
+ SG_ DI_vehicleSpeed : 16|12@1+ (0.05,-25) [-25|179.75] "mph" ESP,GTW
+ SG_ DI_torque2State : 28|3@1+ (1,0) [0|7] "" ESP,GTW
+ SG_ DI_torque2Counter : 32|4@1+ (1,0) [0|15] "" ESP,GTW
+ SG_ DI_torque2Checksum : 40|8@1+ (1,0) [0|255] "" ESP,GTW
+
+BO_ 294 DI_torque_misc: 8 DI
+ SG_ DI_torqueMiscRaw : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 310 DI_torque3: 8 DI
+ SG_ DI_frontTorqueCmd : 0|13@1- (0.5,0) [-2048|2047.5] "Nm" DIS,GTW
+ SG_ DI_torque3Counter : 56|4@1+ (1,0) [0|15] "" DIS,GTW
+
+BO_ 598 DI_state: 8 DI
+ SG_ DI_driveState : 0|4@1+ (1,0) [0|15] "" GTW,BMS,ESP
+ SG_ DI_gear : 4|3@1+ (1,0) [0|7] "" GTW,BMS,ESP
+ SG_ DI_regenLight : 7|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_stateCounter : 56|4@1+ (1,0) [0|15] "" GTW
+
+BO_ 614 DI_power: 8 DI
+ SG_ DI_inverterPower : 0|16@1- (0.01,0) [-327.68|327.67] "kW" GTW,BMS
+ SG_ DI_mechPower : 16|16@1- (0.01,0) [-327.68|327.67] "kW" GTW,BMS
+ SG_ DI_regenPowerMax : 32|8@1+ (1,0) [0|255] "kW" GTW,BMS
+ SG_ DI_drivePowerMax : 40|8@1+ (2,0) [0|510] "kW" GTW,BMS
+
+BO_ 615 DI_bms_cmd: 8 DI
+ SG_ DI_bmsCmdRaw : 0|56@1+ (1,0) [0|0] "" BMS
+ SG_ DI_bmsCmdCounter : 56|4@1+ (1,0) [0|15] "" BMS
+
+BO_ 630 DI_esp_status: 8 DI
+ SG_ DI_espStatusRaw : 0|64@1+ (1,0) [0|0] "" ESP
+
+BO_ 646 DI_awd_status: 8 DI
+ SG_ DI_awdStatusRaw : 0|56@1+ (1,0) [0|0] "" DIS,GTW
+ SG_ DI_awdStatusCounter : 56|4@1+ (1,0) [0|15] "" DIS,GTW
+
+BO_ 774 DI_temperature: 8 DI
+ SG_ DI_coolantInletT : 0|8@1+ (1,-40) [-40|215] "degC" GTW,BMS
+ SG_ DI_inverterT : 8|8@1+ (1,-40) [-40|215] "degC" GTW,BMS
+ SG_ DI_statorT : 16|8@1+ (1,-40) [-40|215] "degC" GTW,BMS
+ SG_ DI_dcCapT : 24|8@1+ (1,-40) [-40|215] "degC" GTW,BMS
+ SG_ DI_heatsinkT : 32|8@1+ (1,-40) [-40|215] "degC" GTW,BMS
+ SG_ DI_pcbT : 40|8@1+ (1,-40) [-40|215] "degC" GTW,BMS
+
+BO_ 790 DI_fault_info: 6 DI
+ SG_ DI_faultInfoRaw : 0|48@1+ (1,0) [0|0] "" GTW
+
+BO_ 806 DI_alertMatrix1: 8 DI
+ SG_ DI_alertBits_0_63 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 822 DI_alertMatrix2: 8 DI
+ SG_ DI_alertBits_64_127 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 838 DI_alertMatrix3: 8 DI
+ SG_ DI_alertBits_128_191 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 854 DI_alertMatrix4: 8 DI
+ SG_ DI_warningBits_0_63 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 870 DI_traction: 8 DI
+ SG_ DI_tractionRaw : 0|64@1+ (1,0) [0|0] "" ESP,GTW
+
+BO_ 902 DI_alertMatrix5: 8 DI
+ SG_ DI_alertMatrix5Raw : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 918 DI_alertMatrix6: 8 DI
+ SG_ DI_alertMatrix6Raw : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 1318 DI_status_fast: 8 DI
+ SG_ DI_statusFastRaw : 0|64@1+ (1,0) [0|0] "" GTW,ESP
+
+BO_ 1366 DI_info: 8 DI
+ SG_ DI_infoRaw : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 1558 DI_uds_tx: 8 DI
+ SG_ DI_udsTxPayload : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 1622 DI_alerts_summary: 8 DI
+ SG_ DI_alertsSummaryRaw : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 1878 DI_debug: 8 DI
+ SG_ DI_debugMux M : 0|8@1+ (1,0) [0|255] "" GTW
+ SG_ DI_debugPayload_00 m0 : 8|56@1+ (1,0) [0|0] "" GTW
+ SG_ DI_debugPayload_20 m32 : 8|56@1+ (1,0) [0|0] "" GTW
+
+BO_ 258 BMS_hvBusStatus: 8 BMS
+ SG_ BMS_hvBusVoltage : 0|16@1+ (0.01,0) [0|655.35] "V" DI
+ SG_ BMS_hvBusCurrent : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" DI
+
+BO_ 340 GTW_driveControl: 8 GTW
+ SG_ GTW_driveControlRaw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 389 GTW_gearStalk: 8 GTW
+ SG_ GTW_gearStalkRaw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 514 BMS_powerLimits: 8 BMS
+ SG_ BMS_maxDischargePower : 0|16@1+ (0.01,0) [0|655.35] "kW" DI
+ SG_ BMS_maxChargePower : 16|16@1+ (0.01,0) [0|655.35] "kW" DI
+
+BO_ 530 BMS_status: 8 BMS
+ SG_ BMS_statusRaw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 1542 DI_uds_rx: 8 GTW
+ SG_ DI_udsRxPayload : 0|64@1+ (1,0) [0|0] "" DI
+
+CM_ BU_ DI "Tesla Model S/X Large Rear Drive Unit (LDU) - TMS320F2812 eCAN-A 500 kbps (DI_26_S-P85D_Master_CFG-1264)";
+CM_ BO_ 262 "0x106 DI_torque1 (10 ms fast TX table @0x3F0B04, packer 0x3E1D2F) [C]";
+CM_ BO_ 278 "0x116 DI_torque2 (10 ms fast TX table @0x3F0B04, packer 0x3E3664) [C]";
+CM_ BO_ 310 "0x136 DI_torque3 AWD Master-to-Slave torque command (10 ms fast TX table @0x3F0B04) [C]";
+CM_ BO_ 598 "0x256 DI_state (100 ms medium TX table @0x3F08D2, packer 0x3E14B9) [C]";
+CM_ BO_ 614 "0x266 DI_power (100 ms medium TX table @0x3F08D2, packer 0x3DD18B) [C]";
+CM_ BO_ 774 "0x306 DI_temperature (slow TX table @0x3F04A6, packer 0x3E1754, 1 degC/LSB offset -40) [C]";
+CM_ BO_ 806 "0x326 DI_alertMatrix1 (active fault bitmap 0x3F97A9..B4) [C]";
+CM_ BO_ 1878 "0x756 DI_debug (27 muxed telemetry frames across 4 rate tables) [C]";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 262 10;
+BA_ "GenMsgCycleTime" BO_ 278 10;
+BA_ "GenMsgCycleTime" BO_ 310 10;
+BA_ "GenMsgCycleTime" BO_ 1318 10;
+BA_ "GenMsgCycleTime" BO_ 598 100;
+BA_ "GenMsgCycleTime" BO_ 614 100;
+BA_ "GenMsgCycleTime" BO_ 630 100;
+BA_ "GenMsgCycleTime" BO_ 646 100;
+BA_ "GenMsgCycleTime" BO_ 870 100;
+BA_ "GenMsgCycleTime" BO_ 294 100;
+BA_ "GenMsgCycleTime" BO_ 774 1000;

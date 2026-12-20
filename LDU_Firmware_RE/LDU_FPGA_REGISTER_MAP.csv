@@ -1,0 +1,37 @@
+block,address_word,register,access,value_or_bits,meaning,confidence
+XINTF,0x0B34,XINTCNF2,RMW @0x3EC03D,AND 0xFDF0 OR 0x0004,XTIMCLK=SYSCLK/1 CLKMODE=1 (XCLKOUT=XTIMCLK/2),C
+XINTF,0x0B2C,XTIMING6,W @0x3EC051,0x9224 (hi OR 0x3 AND 0xFFBF),Zone 6 external bus timing (matches SDU),C
+SYSCTRL,0x7021,PLLCR,W @0x3EB119,0x000A,PLL x10/2 -> 150 MHz SYSCLKOUT (30 MHz OSCCLK),C
+SYSCTRL,0x701A,HISPCP,W @0x3EDE74,0x0000,HSPCLK = SYSCLKOUT/1 = 150 MHz,C
+SYSCTRL,0x701B,LOSPCP,W @0x3EDE74,0x0003,LSPCLK = SYSCLKOUT/6 = 25 MHz,C
+SYSCTRL,0x701C,PCLKCR,OR multi,0x510B,Enable EVA EVB ADC SPI-A McBSP-A eCAN-A clocks,C
+MCBSP_A,0x7800,DRR2,R @0x3F1F72,raw + 0x9D12 (-25326),Phase A sigma-delta decimated current from FPGA,C
+MCBSP_A,0x7801,DRR1,R @0x3F1F76,-(raw + 0x9D12),Phase B sigma-delta decimated current from FPGA (inverted),C
+MCBSP_A,0x7802,DXR2,W @0x3F2225,0x0000,Trigger 32-bit FPGA current readback (high word),C
+MCBSP_A,0x7803,DXR1,W @0x3F2227,0x0000,Trigger 32-bit FPGA current readback (low word),C
+MCBSP_A,0x7804,SPCR1,W @0x3EAADD,0x0000 -> OR 0x0041,McBSP-A receiver enable,C
+MCBSP_A,0x7805,SPCR2,W @0x3EAADA,0x1000 -> OR 0x0001,McBSP-A transmitter enable,C
+MCBSP_A,0x7806,RCR2,W @0x3EAAF4,0x0005,RX control 2,C
+MCBSP_A,0x7807,RCR1,W @0x3EAAF6,0x00A0,RX 32-bit word length (2x16-bit phase currents),C
+MCBSP_A,0x7808,XCR2,W @0x3EAAF8,0x0005,TX control 2,C
+MCBSP_A,0x7809,XCR1,W @0x3EAAFA,0x00A0,TX 32-bit word length,C
+MCBSP_A,0x780A,SRGR2,W @0x3EAAF2,0x2000,Sample rate gen clock from CPU (CLKSM=1),C
+MCBSP_A,0x780B,SRGR1,W @0x3EAAF0,0x0001,CLKGDV=1,C
+MCBSP_A,0x7812,PCR,W @0x3EAAEE,0x0A08,FSXM=1 CLKXM=1 FSXP=1 (DSP drives FPGA serial clk/fs),C
+MCBSP_A,0x7820,MFFTX,W @0x3EAADE,0x6040,McBSP TX FIFO enabled,C
+MCBSP_A,0x7821,MFFRX,W @0x3EAAE4 / 0x3F221F,0x6061 (reset bit13 per cycle),McBSP RX FIFO enabled + MRINTA on 1 word,C
+EVA,0x7400,GPTCONA,W @0x3E81EA,0x047A,EVA GP timer control (T2TOADC / T1PIN / T2PIN),C
+EVA,0x7403,T1PR,W @0x3E81C9,0x1D7C (7548),PWM carrier period = 9936.4 Hz symmetric up-down,C
+EVA,0x7404,T1CON,W @0x3E81D6,0xC802 -> OR 0x0040,Continuous up-down TPS=/1 timer enable,C
+EVA,0x7411,COMCONA,W @0x3E81EC,0xA400 (OR 0x0200 enable / AND 0xFDFF off),PWM output enable (FCMPOE bit 9),C
+EVA,0x7413,ACTRA,W @0x3E81E3,0x0999,Complementary PWM compare output polarity,C
+EVA,0x7415,DBTCONA,W @0x3E81F6,0x05F4,On-chip deadband DBT=5 EDBT=111 DBTPS=/32 -> 1.067 us (LDU),C
+EVA,0x7417,CMPR1,W @0x3EDEF3,0x0EBE (park),Phase A compare (50pct neutral on shutdown),C
+EVA,0x7418,CMPR2,W @0x3EDEF5,0x0EBE (park),Phase B compare (50pct neutral on shutdown),C
+EVA,0x7419,CMPR3,W @0x3EDEF7,0x0EBE (park),Phase C compare (50pct neutral on shutdown),C
+EVA,0x7420,CAPCONA,W @0x3E6C27,0x30FC,EVA capture control,C
+EVB,0x7503,T3PR,W @0x3E81DA,0x1388 (5000),EVB timer 3 period,C
+EVB,0x7520,CAPCONB,W @0x3E6C2B,0x36FC,EVB capture control (speed encoder CAP4/5),C
+GPIO,0x70F1,GPESET,OR @0x3E970A,bit 0 (GPIOE0),Set HIGH on PWM shutdown (FPGA gate-disable),C
+GPIO,0x70F2,GPECLEAR,OR @0x3E96DD,bit 0 (GPIOE0),Set LOW on PWM enable (FPGA gate-enable),C
+SPI_A,0x7040,SPICCR..SPIFFRX,R/W @0x3EB580 / 0x3F2518,3 profiles (CS: GPIOF3/F11/G5),Auxiliary SPI bus (EEPROM/supervisor/FPGA),C

@@ -1,0 +1,20 @@
+category,address_word,reg_or_ram,access,value_or_bits,meaning,confidence
+pwm_init,0x7411,COMCONA,MOV #0xA400 @0x3E81EC,FCMPOE=0,PWM outputs start hi-Z disabled at boot,C
+pwm_deadband,0x7415,DBTCONA,MOV #0x05F4 @0x3E81F6,DBT=5 EDBT=111 DBTPS=/32,1.067 us on-chip IGBT dead-band (LDU),C
+pwm_enable,0x70F2,GPECLEAR,OR #0x0001 @0x3E96DD,GPIOE0=0,Release FPGA hardware gate-drive inhibit,C
+pwm_enable,0x7411,COMCONA,OR #0x0200 @0x3E96ED,FCMPOE=1,Enable PWM1..6 compare outputs,C
+run_flag,0x3F8774,RAM RUN flag,MOVB #1 @0x3E96F6 / #0 @0x3EDEFB,1=run 0=stop,Software inverter run/enable flag,C
+pwm_shutdown,0x7411,COMCONA,AND #0xFDFF @0x3EDEF1,FCMPOE=0,Immediate PWM1..6 hi-Z shutdown,C
+pwm_shutdown,0x7417,CMPR1,MOV #0x0EBE @0x3EDEF3,3774 = T1PR/2,Park Phase A at 50pct neutral duty,C
+pwm_shutdown,0x7418,CMPR2,MOV #0x0EBE @0x3EDEF5,3774 = T1PR/2,Park Phase B at 50pct neutral duty,C
+pwm_shutdown,0x7419,CMPR3,MOV #0x0EBE @0x3EDEF7,3774 = T1PR/2,Park Phase C at 50pct neutral duty,C
+pwm_shutdown,0x70F1,GPESET,OR #0x0001 @0x3E970A,GPIOE0=1,Assert FPGA hardware gate-drive inhibit,C
+current_sat,0x3F873C,RAM I_FAULT,set bit0/bit1 @0x3F1FB0,bounds [-27849 +27850),McBSP sigma-delta Phase A/B saturation latch,C
+watchdog_boot,0x7029,WDCR,TBIT #7 @0x3E65A4,fault_id=99 (0x63),Watchdog reset flag logged via 0x3E76EE,C
+watchdog_kick,0x7025,WDKEY,MOVB #0x55/#0xAA @0x3EE15C,0x55 then 0xAA,Normal runtime watchdog service,C
+watchdog_reset,0x7029,WDCR,MOV #0 @0x3EE4DC,bad WDCHK,Forced hardware watchdog reset,C
+fault_bitmap,0x3F97A9-0x3F97B4,RAM FAULT_BITS,OR bit @0x3E7712,192 bits (IDs 1..192),Active drive fault bitmap (broadcast on 0x326..0x396),C
+alert_bitmap,0x3F97B5-0x3F97B8,RAM ALERT_BITS,OR bit @0x3E7752,64 bits (IDs 0x2001..0x2040),Active warning/alert bitmap,C
+fault_mbx,0x3F99B0,DSP/BIOS MBX,post 4w @0x3E7729,(id detail arg1 arg2),Queued fault event mailbox,C
+fault_can_rx,0x3E720C,Central Logger,LCR 0x3E76EE,fault_id=93 (0x5D),eCAN RX mailbox unexpected ID,C
+fault_can_tx,0x3E8DCA,Central Logger,LCR 0x3E76EE,fault_id=95 (0x5F),eCAN TX mailbox busy/timeout,C
