@@ -1,0 +1,17 @@
+seq,result_reg,result_addr,adc_pin,rate_hz,function_in_firmware,confidence
+SEQ1,ADCRESULT0,0x7108,ADCINA0,9936.4,Fast analog channel 0 (paired simultaneous with B0 via ADCCHSELSEQ1=0x6510),C
+SEQ1,ADCRESULT1,0x7109,ADCINB0,9936.4,Fast analog channel 1 (paired simultaneous with A0),C
+SEQ1,ADCRESULT2,0x710A,ADCINA1,9936.4,Fast analog channel 2 (paired simultaneous with B1),C
+SEQ1,ADCRESULT3,0x710B,ADCINB1,9936.4,Fast analog channel 3 (paired simultaneous with A1),C
+SEQ1,ADCRESULT4,0x710C,ADCINA5,9936.4,Fast analog channel 4 (paired simultaneous with B5),C
+SEQ1,ADCRESULT5,0x710D,ADCINB5,9936.4,Fast analog channel 5 (paired simultaneous with A5),C
+SEQ1,ADCRESULT6,0x710E,ADCINA6,9936.4,Dual-range fast sensor low/high pair (0x3F2113..0x3F2185 -> 0x3F87CA),C
+SEQ1,ADCRESULT7,0x710F,ADCINB6,9936.4,Dual-range fast sensor low/high pair (hysteresis 0x0300 / -0x0200),C
+SEQ2,ADCRESULT8,0x7110,ADCINA2,496.8,Slow analog channel (every 20 PWM cycles via ADCCHSELSEQ3=0x7342),C
+SEQ2,ADCRESULT9,0x7111,ADCINB2,496.8,Slow analog channel (paired simultaneous with A2),C
+SEQ2,ADCRESULT10,0x7112,ADCINA4,496.8,2-point ADC auto-calibration reference channel (read @0x3E6E3B),C
+SEQ2,ADCRESULT11,0x7113,ADCINB4,496.8,2-point ADC auto-calibration reference channel (read @0x3E6E3B),C
+SEQ2,ADCRESULT12,0x7114,ADCINA3,496.8,Slow analog channel (paired simultaneous with B3; temp mux / rails),I
+SEQ2,ADCRESULT13,0x7115,ADCINB3,496.8,Slow analog channel (paired simultaneous with A3; temp mux / rails),I
+SEQ2,ADCRESULT14,0x7116,ADCINA7,496.8,Slow analog channel (paired simultaneous with B7; temp mux / rails),I
+SEQ2,ADCRESULT15,0x7117,ADCINB7,496.8,Slow analog channel (paired simultaneous with A7; temp mux / rails),I

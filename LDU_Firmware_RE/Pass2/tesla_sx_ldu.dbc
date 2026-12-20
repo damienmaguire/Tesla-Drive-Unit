@@ -1,0 +1,262 @@
+VERSION ""
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: DI BMS ESP GTW DIS PM THC DBG
+
+BO_ 262 DI_torque1: 8 DI
+ SG_ DI_torqueDriver : 0|13@1- (0.25,0) [-1024|1023.75] "Nm" PM,GTW,BMS
+ SG_ DI_torque1Counter : 13|3@1+ (1,0) [0|7] "" GTW
+ SG_ DI_torqueMotor : 16|13@1- (0.25,0) [-1024|1023.75] "Nm" PM,GTW,DIS,BMS
+ SG_ DI_soptState : 29|3@1+ (1,0) [0|7] "" PM,GTW
+ SG_ DI_motorRPM : 32|16@1- (1,0) [-32768|32767] "rpm" GTW,ESP
+ SG_ DI_pedalPos : 48|8@1+ (0.4,0) [0|102] "%" PM,GTW
+ SG_ DI_torque1Checksum : 56|8@1+ (1,0) [0|255] "" GTW
+
+BO_ 278 DI_torque2: 6 DI
+ SG_ DI_torqueEstimate : 0|12@1- (0.5,0) [-1024|1023.5] "Nm" GTW,PM
+ SG_ DI_gear : 12|3@1+ (1,0) [0|7] "" PM,GTW
+ SG_ DI_brakePedal : 15|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_vehicleSpeed : 16|12@1+ (0.05,-25) [-25|179.75] "mph" GTW,ESP
+ SG_ DI_gearRequest : 28|3@1+ (1,0) [0|7] "" GTW
+ SG_ DI_torqueInterfaceFailure : 31|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_torque2Counter : 32|4@1+ (1,0) [0|15] "" GTW
+ SG_ DI_brakePedalState : 36|2@1+ (1,0) [0|3] "" PM,GTW
+ SG_ DI_epbParkRequest : 38|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_epbInterfaceReady : 39|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_torque2Checksum : 40|8@1+ (1,0) [0|255] "" GTW
+
+BO_ 294 DI_motorControl: 8 DI
+ SG_ DI_vBat : 0|10@1+ (0.5,0) [0|511.5] "V" GTW
+ SG_ DI_motorCurrent : 16|11@1+ (1,0) [0|2047] "A" GTW
+ SG_ DI_limitPCBTemp : 32|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitInverterTemp : 33|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitStatorTemp : 34|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitPoleTemp : 35|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitLimpMode : 36|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitDeltaFluidTemp : 37|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitDischargePower : 38|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitRegenPower : 39|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitMotorCurrent : 40|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_limitMotorVoltage : 41|1@1+ (1,0) [0|1] "" GTW
+
+BO_ 310 DI_slaveCommand: 8 DI
+ SG_ DI_slaveTorqueCmd : 0|13@1- (0.25,0) [-1024|1023.75] "Nm" DIS,PM
+ SG_ DI_enableDriveUnit : 15|1@1+ (1,0) [0|1] "" DIS,PM
+ SG_ DI_slaveTcLimit : 16|13@1- (0.25,0) [-1024|1023.75] "Nm" DIS
+ SG_ DI_slaveTcMax : 29|1@1+ (1,0) [0|1] "" DIS
+ SG_ DI_slaveTcMin : 30|1@1+ (1,0) [0|1] "" DIS
+ SG_ DI_slavePowerDrive : 31|1@1+ (1,0) [0|1] "" DIS
+ SG_ DI_slavePowerLimit : 32|11@1+ (0.25,0) [0|511.75] "kW" DIS
+ SG_ DI_reverseGear : 43|1@1+ (1,0) [0|1] "" DIS
+ SG_ DI_slaveCommandCounter : 44|4@1+ (1,0) [0|15] "" DIS
+ SG_ DI_slaveSlipIndicator : 48|8@1+ (1,0) [0|255] "%" DIS
+ SG_ DI_slaveCommandChecksum : 56|8@1+ (1,0) [0|255] "" DIS
+
+BO_ 518 DI_tx206: 8 DI
+ SG_ DI_tx206Raw : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 566 DI_tx236: 5 DI
+ SG_ DI_tx236Raw : 0|40@1+ (1,0) [0|0] "" GTW
+
+BO_ 598 DI_state: 8 DI
+ SG_ DI_systemState : 0|3@1+ (1,0) [0|7] "" PM,GTW
+ SG_ DI_vehicleHoldState : 3|3@1+ (1,0) [0|7] "" PM,GTW
+ SG_ DI_proximity : 6|1@1+ (1,0) [0|1] "" GTW,BMS
+ SG_ DI_driveReady : 7|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_regenLight : 8|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_state : 9|3@1+ (1,0) [0|7] "" PM,GTW,THC
+ SG_ DI_cruiseState : 12|4@1+ (1,0) [0|15] "" PM,GTW
+ SG_ DI_analogSpeed : 16|12@1+ (0.1,0) [0|409.5] "speed" GTW,THC
+ SG_ DI_speedUnits : 31|1@1+ (1,0) [0|1] "" GTW,THC,PM
+ SG_ DI_cruiseSet : 32|9@1+ (0.5,0) [0|255.5] "speed" PM,GTW
+ SG_ DI_aebState : 41|3@1+ (1,0) [0|7] "" PM,GTW
+
+BO_ 614 DI_power: 8 DI
+ SG_ DI_aps12V : 0|8@1+ (0.1,0) [0|25.5] "V" GTW
+ SG_ DI_dissipation : 8|8@1+ (125,0) [0|31875] "W" GTW
+ SG_ DI_mechPower : 16|11@1- (0.5,0) [-512|511.5] "kW" GTW
+ SG_ DI_statorCurrent : 32|11@1+ (1,0) [0|2047] "A" GTW,THC
+ SG_ DI_drivePowerMax : 43|10@1+ (1,0) [0|1023] "kW" GTW
+ SG_ DI_regenPowerMax : 54|10@1+ (1,-200) [-200|823] "kW" GTW
+
+BO_ 615 DI_vehicleEstimates: 8 DI
+ SG_ DI_mass : 0|12@1+ (1,1800) [1800|5895] "kg" GTW
+ SG_ DI_trailerDetected : 12|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_vehicleEstimatesCounter : 13|3@1+ (1,0) [0|7] "" GTW
+ SG_ DI_tireCrr : 16|8@1+ (0.00005,0.005) [0.005|0.01775] "N/N" GTW
+ SG_ DI_aeroCdA : 24|8@1+ (0.005,0.5) [0.5|1.775] "m^2" GTW
+ SG_ DI_vehicleEstimatesChecksum : 32|8@1+ (1,0) [0|255] "" GTW
+
+BO_ 646 DI_crossCheck: 8 DI
+ SG_ DI_sysPedalTorqueMin : 0|12@1+ (0.25,-750) [-750|273.75] "Nm" PM
+ SG_ DI_crossCheckCounter : 12|3@1+ (1,0) [0|7] "" PM
+ SG_ DI_sysPedalTorqueMax : 16|12@1+ (0.25,0) [0|1023.75] "Nm" PM
+ SG_ DI_crossCheckChecksum : 32|8@1+ (1,0) [0|255] "" PM
+
+BO_ 774 DI_temperature: 8 DI
+ SG_ DI_pcbT : 0|8@1+ (1,-40) [-40|215] "degC" GTW,THC
+ SG_ DI_inverterT : 8|8@1+ (1,-40) [-40|215] "degC" THC,GTW
+ SG_ DI_statorT : 16|8@1+ (1,-40) [-40|215] "degC" THC,GTW
+ SG_ DI_dcCapT : 24|8@1+ (1,-40) [-40|215] "degC" GTW,THC
+ SG_ DI_heatsinkT : 32|8@1+ (1,-40) [-40|215] "degC" GTW
+ SG_ DI_inletT : 40|8@1+ (1,-40) [-40|215] "degC" GTW,THC
+ SG_ DI_inverterTpct : 48|8@1+ (0.4,0) [0|102] "%" GTW
+ SG_ DI_statorTpct : 56|8@1+ (0.4,0) [0|102] "%" GTW
+
+BO_ 790 DI_maxT: 6 DI
+ SG_ DI_inletPassiveTargetT : 0|7@1+ (1,-40) [-40|87] "degC" THC
+ SG_ DI_noFlowNeeded : 7|1@1+ (1,0) [0|1] "" THC
+ SG_ DI_inverterTMax : 8|8@1+ (1,-40) [-40|215] "degC" THC
+ SG_ DI_statorTMax : 16|8@1+ (1,-40) [-40|215] "degC" THC
+ SG_ DI_dcCapTMax : 24|8@1+ (1,-40) [-40|215] "degC" THC
+ SG_ DI_pcbTMax : 40|8@1+ (1,-40) [-40|215] "degC" THC
+
+BO_ 806 DI_alertMatrix1: 8 DI
+ SG_ DI_faultBits_001_064 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 822 DI_alertMatrix2: 8 DI
+ SG_ DI_faultBits_065_128 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 838 DI_alertMatrix3: 8 DI
+ SG_ DI_warningBits_001_064 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 854 DI_alertMatrix4: 8 DI
+ SG_ DI_warningBits_065_128 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 870 DI_alertMatrix5: 8 DI
+ SG_ DI_userAlertBits : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 902 DI_alertMatrix6: 8 DI
+ SG_ DI_faultBits_129_192 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 918 DI_alertMatrix7: 8 DI
+ SG_ DI_warningBits_129_192 : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 1318 DI_alertLog: 8 DI
+ SG_ DI_alertID : 0|15@1+ (1,0) [0|32767] "" GTW
+ SG_ DI_alertType : 15|1@1+ (1,0) [0|1] "" GTW
+ SG_ DI_alertDataW0 : 16|16@1+ (1,0) [0|65535] "" GTW
+ SG_ DI_alertDataW1 : 32|16@1+ (1,0) [0|65535] "" GTW
+ SG_ DI_alertDataW2 : 48|16@1+ (1,0) [0|65535] "" GTW
+
+BO_ 1366 DI_temperature2: 8 DI
+ SG_ DI_ph1Temp : 0|8@1+ (1,-40) [-40|215] "degC" GTW
+ SG_ DI_ph2Temp : 8|8@1+ (1,-40) [-40|215] "degC" GTW
+ SG_ DI_ph3Temp : 16|8@1+ (1,-40) [-40|215] "degC" GTW
+
+BO_ 1558 DI_uds_tx: 8 DI
+ SG_ DI_udsTxPayload : 0|64@1+ (1,0) [0|0] "" GTW
+
+BO_ 1622 DI_info: 8 DI
+ SG_ DI_infoIndex : 0|8@1+ (1,0) [0|255] "" GTW
+ SG_ DI_infoPayload : 8|56@1+ (1,0) [0|0] "" GTW
+
+BO_ 1878 DI_debug: 8 DI
+ SG_ DI_debugMux M : 0|8@1+ (1,0) [0|255] "" DBG
+ SG_ DI_debugPayload_00 m0 : 8|56@1+ (1,0) [0|0] "" DBG
+ SG_ DI_offsetA m32 : 8|8@1- (0.1,0) [-12.8|12.7] "A" DBG
+ SG_ DI_motorIA m32 : 16|16@1+ (0.1,0) [0|6553.5] "A" DBG
+ SG_ DI_motorIB m32 : 32|16@1+ (0.1,0) [0|6553.5] "A" DBG
+ SG_ DI_motorIC m32 : 48|16@1+ (0.1,0) [0|6553.5] "A" DBG
+
+BO_ 258 BMS_hvBusStatus: 6 BMS
+ SG_ BMS_hvBusVoltage : 0|16@1+ (0.01,0) [0|655.35] "V" DI
+ SG_ BMS_hvBusCurrent : 16|16@1- (0.1,0) [-3276.8|3276.7] "A" DI
+
+BO_ 340 PM_state: 8 PM
+ SG_ PM_stateRaw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 341 DIS_torque2: 8 DIS
+ SG_ DIS_torque2Raw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 514 BMS_driveLimits: 8 BMS
+ SG_ BMS_maxDischargePower : 0|16@1+ (0.01,0) [0|655.35] "kW" DI
+ SG_ BMS_maxChargePower : 16|16@1+ (0.01,0) [0|655.35] "kW" DI
+
+BO_ 530 BMS_status: 5 BMS
+ SG_ BMS_statusRaw : 0|40@1+ (1,0) [0|0] "" DI
+
+BO_ 562 BMS_powerAvailable: 4 BMS
+ SG_ BMS_powerAvailableRaw : 0|32@1+ (1,0) [0|0] "" DI
+
+BO_ 725 DIS_state: 2 DIS
+ SG_ DIS_stateRaw : 0|16@1+ (1,0) [0|0] "" DI
+
+BO_ 741 DIS_power: 8 DIS
+ SG_ DIS_powerRaw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 770 BMS_socStatus: 3 BMS
+ SG_ BMS_socStatusRaw : 0|24@1+ (1,0) [0|0] "" DI
+
+BO_ 786 BMS_thermalStatus: 8 BMS
+ SG_ BMS_thermalStatusRaw : 0|64@1+ (1,0) [0|0] "" DI
+
+BO_ 1042 BMS_ctrStatus: 6 BMS
+ SG_ BMS_ctrStatusRaw : 0|48@1+ (1,0) [0|0] "" DI
+
+BO_ 1542 UDS_diRequest: 8 GTW
+ SG_ UDS_diRequestPayload : 0|64@1+ (1,0) [0|0] "" DI
+
+CM_ BU_ DI "Tesla Model S/X Large Rear Drive Unit (LDU) - TMS320F2812 eCAN-A 500 kbps (Pass 2 verified against DI_26_S-P85D_Master_CFG-1264 & ModelS_PT_common.dbc; 0x276 auth frame excluded)";
+CM_ BO_ 262 "0x106 DI_torque1 (10 ms fast TX @0x3F0B04, packer 0x3E1D2F; 0.25 Nm/LSB, 3-bit ctr bits 13..15, 8-bit sum checksum byte 7) [C]";
+CM_ BO_ 278 "0x116 DI_torque2 (10 ms fast TX @0x3F0B04, packer 0x3E3664, DLC=6) [C]";
+CM_ BO_ 294 "0x126 DI_motorControl (100 ms med TX @0x3F08FA, packer 0x3DE31A; firmware DLC=8) [C]";
+CM_ BO_ 310 "0x136 DI_slaveCommand (10 ms fast TX AWD Master only @0x3F0B14, packer 0x3DF591; 0.25 Nm/LSB) [C]";
+CM_ BO_ 518 "0x206 DI_tx206 (event/aux TX table @0x3F0D96, packer 0x3E2DAB, DLC=8) [C]";
+CM_ BO_ 566 "0x236 DI_tx236 (event/aux TX table @0x3F0D8E, packer 0x3E12F0, DLC=5) [C]";
+CM_ BO_ 598 "0x256 DI_state (100 ms med TX @0x3F08D2, packer 0x3E14B9) [C]";
+CM_ BO_ 614 "0x266 DI_power (100 ms med TX @0x3F08F2, packer 0x3DD18B) [C]";
+CM_ BO_ 615 "0x267 DI_vehicleEstimates (slow TX @0x3F04F6, packer 0x3E2074; firmware DLC=8) [C]";
+CM_ BO_ 646 "0x286 DI_crossCheck (100 ms med TX @0x3F08E2, packer 0x3E6397; firmware DLC=8) [C]";
+CM_ BO_ 774 "0x306 DI_temperature (slow TX @0x3F04AE, packer 0x3E1754; Byte0=pcbT, Byte5=inletT, Bytes6..7=Tpct) [C]";
+CM_ BO_ 790 "0x316 DI_maxT (slow TX @0x3F04BE, packer 0x3E2E6C, DLC=6) [C]";
+CM_ BO_ 1318 "0x526 DI_alertLog (10 ms fast TX @0x3F0B1C, packer 0x3EC2D0) [C]";
+CM_ BO_ 1366 "0x556 DI_temperature2 (slow TX @0x3F04B6, packer 0x3E1B8A; firmware DLC=8) [C]";
+CM_ BO_ 1622 "0x656 DI_info (slow TX @0x3F04A6, packer 0x3EBE93) [C]";
+CM_ BO_ 1878 "0x756 DI_debug (27 muxed telemetry frames across 4 rate tables; m32 @0x3E87D0 packs DI_offsetA & DI_motorIA/IB/IC at 0.1 A/LSB) [C]";
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 262 10;
+BA_ "GenMsgCycleTime" BO_ 278 10;
+BA_ "GenMsgCycleTime" BO_ 310 10;
+BA_ "GenMsgCycleTime" BO_ 1318 10;
+BA_ "GenMsgCycleTime" BO_ 294 100;
+BA_ "GenMsgCycleTime" BO_ 598 100;
+BA_ "GenMsgCycleTime" BO_ 614 100;
+BA_ "GenMsgCycleTime" BO_ 646 100;
+BA_ "GenMsgCycleTime" BO_ 870 100;
+BA_ "GenMsgCycleTime" BO_ 774 1000;
+BA_ "GenMsgCycleTime" BO_ 790 1000;
+BA_ "GenMsgCycleTime" BO_ 1366 1000;
+BA_ "GenMsgCycleTime" BO_ 1622 1000;

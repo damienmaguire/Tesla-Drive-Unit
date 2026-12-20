@@ -10,7 +10,7 @@
 | File | Description |
 |---|---|
 | `LDU_FIRMWARE_INVENTORY.md` | Complete classification of all 91 `di/` files (35 LDU DSP + 4 unique LDU FPGAs separated from SDU Rear & Front). |
-| `LDU_FPGA_FINDINGS.md` | C28x ↔ FPGA McBSP-A sigma-delta phase-current protocol, EVA PWM (`9,936.4 Hz`), `DBTCONA = 0x05F4` (`1.067 µs`), XINTF Zone 6, SPI-A. |
+| `LDU_FPGA_FINDINGS.md` | C28x ↔ FPGA McBSP-A sigma-delta phase-current protocol, EVA PWM (`9,936.4 Hz`), `D`CONA = 0x05F4` (`1.067 µs`), XINTF Zone 6, SPI-A. |
 | `LDU_FPGA_REGISTER_MAP.csv` | Machine-readable register map for McBSP-A, EVA, EVB, XINTF, SYSCTRL, SPI-A, and GPIOE0. |
 | `LDU_MCU_PINOUT.md` | TMS320F2812 GPIO mux/direction pinout breakdown (176-PGF reference). |
 | `LDU_MCU_PINOUT.csv` | Machine-readable per-pin GPIO mux, direction, peripheral function, and evidence addresses. |
@@ -20,3 +20,7 @@
 | `LDU_LIMITS_AND_SENSORS.md` | Sigma-delta current math, 16-channel ADC 2-point auto-calibration, dual-range fast channel, and operating limits. |
 | `tesla_sx_ldu.dbc` | `cantools`-validated CAN database covering the confirmed LDU TX & key RX messages. |
 | `LDU_AUDIT.md` | Multi-variant consistency audit across 9 LDU builds vs SDU Rear & Front. |
+
+## Pass 2
+
+`Pass2/` contains the second-pass audit (`LDU_PASS2_AUDIT.md`) and corrected CAN spec, DBC, MCU pinout, ADC channel map, FPGA findings and limits/sensors files. Where they differ from the first-pass files in this folder, Pass2 supersedes the first pass.
